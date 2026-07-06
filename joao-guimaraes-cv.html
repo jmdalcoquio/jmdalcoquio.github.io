@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>João M. D. Guimarães — Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f3ee;
+    --paper-2:#efece4;
+    --ink:#1b1e22;
+    --steel:#2e4053;
+    --blueprint:#3e6b8a;
+    --blueprint-soft:#c7d8e2;
+    --line:#c9c4b8;
+    --muted:#6b7280;
+    --white:#fff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:32px 32px;
+    background-position:-1px -1px;
+    background-attachment:fixed;
+    background-blend-mode:normal;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:var(--paper);
+    opacity:0.94;
+    z-index:-1;
+  }
+  a{color:var(--blueprint);}
+  a:focus-visible, button:focus-visible, .lang-btn:focus-visible{
+    outline:2px solid var(--blueprint);
+    outline-offset:3px;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blueprint);
+    font-weight:500;
+  }
+
+  /* ===== Title block header ===== */
+  header.titleblock{
+    margin:40px auto 0;
+    max-width:920px;
+    padding:0 24px;
+  }
+  .tb-outer{
+    border:1.5px solid var(--ink);
+    background:var(--white);
+    position:relative;
+  }
+  .tb-crop{
+    position:absolute; width:14px; height:14px;
+    border:1.5px solid var(--ink);
+  }
+  .tb-crop.tl{top:-1px; left:-1px; border-right:none; border-bottom:none;}
+  .tb-crop.tr{top:-1px; right:-1px; border-left:none; border-bottom:none;}
+  .tb-crop.bl{bottom:-1px; left:-1px; border-right:none; border-top:none;}
+  .tb-crop.br{bottom:-1px; right:-1px; border-left:none; border-top:none;}
+
+  .tb-main{
+    padding:36px 32px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .tb-name{
+    font-family:'Spectral',serif;
+    font-weight:600;
+    font-size:clamp(32px,5.5vw,52px);
+    line-height:1.05;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .tb-role{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    color:var(--steel);
+    letter-spacing:0.02em;
+  }
+  .tb-fields{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .tb-field{
+    padding:14px 18px;
+    border-right:1px solid var(--line);
+    border-top:1px solid var(--line);
+  }
+  .tb-field:last-child{border-right:none;}
+  .tb-field .k{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    display:block;
+    margin-bottom:4px;
+  }
+  .tb-field .v{
+    font-size:13.5px;
+    word-break:break-word;
+  }
+  .tb-field .v a{text-decoration:none;}
+  .tb-field .v a:hover{text-decoration:underline;}
+  .lang-row{display:flex; gap:6px;}
+  .lang-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:3px 9px;
+    cursor:pointer;
+    border-radius:2px;
+  }
+  .lang-btn.active{
+    background:var(--steel);
+    border-color:var(--steel);
+    color:var(--white);
+  }
+  .lang-btn:hover:not(.active){border-color:var(--steel); color:var(--steel);}
+
+  @media (max-width:640px){
+    .tb-fields{grid-template-columns:repeat(2,1fr);}
+    .tb-field:nth-child(2n){border-right:none;}
+  }
+
+  /* ===== Sections ===== */
+  section{
+    max-width:920px;
+    margin:0 auto;
+    padding:56px 24px;
+  }
+  section + section{border-top:1px solid var(--line);}
+  h2.section-title{
+    font-family:'Spectral',serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0 0 28px;
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+  }
+  h2.section-title .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--blueprint);
+    font-weight:500;
+  }
+
+  .about-text{
+    font-size:16.5px;
+    max-width:70ch;
+    color:#2a2d31;
+  }
+
+  /* ===== Timeline ===== */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:"";
+    position:absolute; left:6px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .t-item{position:relative; padding-bottom:34px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute; left:-28px; top:6px;
+    width:13px; height:1px;
+    background:var(--blueprint);
+  }
+  .t-item::after{
+    content:"";
+    position:absolute; left:-22px; top:2px;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--blueprint);
+  }
+  .t-date{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--blueprint);
+    letter-spacing:0.03em;
+    margin-bottom:4px;
+  }
+  .t-role{font-weight:600; font-size:16px; margin-bottom:2px;}
+  .t-org{font-size:14px; color:var(--muted); margin-bottom:10px;}
+  .t-list{margin:0; padding-left:18px; font-size:14.5px; color:#2a2d31;}
+  .t-list li{margin-bottom:5px;}
+
+  /* ===== Projects ===== */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:700px){.projects-grid{grid-template-columns:1fr;}}
+  .sheet{
+    border:1px solid var(--ink);
+    background:var(--white);
+    position:relative;
+    padding:22px 22px 20px;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute; top:-1px; right:-1px;
+    width:0; height:0;
+    border-style:solid;
+    border-width:0 16px 16px 0;
+    border-color:transparent var(--paper) transparent transparent;
+  }
+  .sheet::after{
+    content:"";
+    position:absolute; top:0; right:0;
+    width:0; height:0;
+    border-style:solid;
+    border-width:0 16px 16px 0;
+    border-color:transparent transparent transparent transparent;
+    border-top:1px solid var(--ink);
+    border-right:1px solid var(--ink);
+    box-sizing:border-box;
+  }
+  .sheet-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    color:var(--blueprint);
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:block;
+  }
+  .sheet-title{font-weight:600; font-size:17px; margin:0 0 4px; font-family:'Spectral',serif;}
+  .sheet-org{font-size:13px; color:var(--muted); margin-bottom:12px;}
+  .sheet-desc{font-size:14px; color:#2a2d31; margin-bottom:14px;}
+  .sheet-link{
+    display:inline-block; margin-top:14px; font-family:'IBM Plex Mono',monospace;
+    font-size:12px; color:var(--blueprint); text-decoration:none; border-top:1px solid var(--line);
+    padding-top:10px; width:100%;
+  }
+  .sheet-link:hover{text-decoration:underline;}
+  .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    border:1px solid var(--line);
+    color:var(--steel);
+    padding:3px 8px;
+    border-radius:2px;
+  }
+
+  /* ===== Education ===== */
+  .edu-item{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-date{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--blueprint);}
+  .edu-name{font-weight:600; font-size:15.5px; margin-bottom:2px;}
+  .edu-loc{font-size:13.5px; color:var(--muted);}
+  @media (max-width:560px){.edu-item{grid-template-columns:1fr; gap:4px;}}
+
+  /* ===== Skills ===== */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  @media (max-width:640px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-block .k-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:12px;
+  }
+  .skill-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:8px 0; border-bottom:1px solid var(--line);
+    font-size:14.5px;
+  }
+  .skill-row:last-child{border-bottom:none;}
+  .skill-lvl{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--blueprint);}
+  .soft-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .soft-tag{
+    font-size:13.5px; border:1px solid var(--line); padding:5px 11px;
+    border-radius:2px; background:var(--white);
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    max-width:920px; margin:0 auto; padding:40px 24px 60px;
+    text-align:center;
+  }
+  footer .fmono{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted);}
+  footer .contact-line{margin-top:10px; font-size:14.5px;}
+  footer .contact-line a{margin:0 8px;}
+</style>
+</head>
+<body>
+
+<header class="titleblock">
+  <div class="tb-outer">
+    <span class="tb-crop tl"></span><span class="tb-crop tr"></span>
+    <span class="tb-crop bl"></span><span class="tb-crop br"></span>
+    <div class="tb-main">
+      <p class="tb-name">João M. D. Guimarães</p>
+      <p class="tb-role" id="tb-role">Mechanical Engineer — CAD · FEM · Manufacturing</p>
+    </div>
+    <div class="tb-fields">
+      <div class="tb-field">
+        <span class="k" id="k-location">Location</span>
+        <span class="v">Munich / Berlin, Germany</span>
+      </div>
+      <div class="tb-field">
+        <span class="k">Email</span>
+        <span class="v"><a href="mailto:jmdalcoquio@gmail.com">jmdalcoquio@gmail.com</a></span>
+      </div>
+      <div class="tb-field">
+        <span class="k" id="k-phone">Phone</span>
+        <span class="v"><a href="tel:+491792635216">+49 179 2635216</a></span>
+      </div>
+      <div class="tb-field">
+        <span class="k">Rev.</span>
+        <div class="lang-row">
+          <button class="lang-btn active" data-lang="en">A · EN</button>
+          <button class="lang-btn" data-lang="de">B · DE</button>
+          <button class="lang-btn" data-lang="pt">C · PT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <h2 class="section-title"><span class="num">01</span><span id="t-about">About</span></h2>
+  <p class="about-text" id="about-text"></p>
+</section>
+
+<section id="experience">
+  <h2 class="section-title"><span class="num">02</span><span id="t-experience">Experience</span></h2>
+  <div class="timeline" id="experience-list"></div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title"><span class="num">03</span><span id="t-projects">Featured Projects</span></h2>
+  <div class="projects-grid" id="projects-list"></div>
+</section>
+
+<section id="education">
+  <h2 class="section-title"><span class="num">04</span><span id="t-education">Education</span></h2>
+  <div id="education-list"></div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title"><span class="num">05</span><span id="t-skills">Skills &amp; Languages</span></h2>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="k-title" id="t-software">Software &amp; Tools</div>
+      <div id="software-list"></div>
+    </div>
+    <div class="skill-block">
+      <div class="k-title" id="t-languages">Languages</div>
+      <div id="languages-list"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="fmono" id="footer-note">DRAWN — JOÃO M. D. GUIMARÃES · SHEET 1 OF 1</p>
+  <p class="contact-line">
+    <a href="mailto:jmdalcoquio@gmail.com">jmdalcoquio@gmail.com</a> ·
+    <a href="tel:+491792635216">+49 179 2635216</a>
+  </p>
+</footer>
+
+<script>
+const DATA = {
+en: {
+  role: "Mechanical Engineer — CAD · FEM · Manufacturing",
+  location: "Location",
+  phone: "Phone",
+  about: "Mechanical engineering graduate (TU Berlin) with hands-on experience in CAD, FEM simulation and technical project work through Formula Student and laboratory management. Genuinely interested in the intersection of engineering and business, I bring together analytical rigor and practical, hands-on experience to develop technical and commercial solutions. Currently pursuing a Master's in Medical Technology at TU Munich, looking to apply an engineering foundation to interdisciplinary, technology-driven problems.",
+  sections: {about:"About", experience:"Experience", projects:"Featured Projects", education:"Education", skills:"Skills & Languages", software:"Software & Tools", languages:"Languages"},
+  experience: [
+    {date:"03/2026 — Present", role:"International Business Development & Import Coordinator", org:"Recicla Ambiental · Brazil & Germany", items:["Supplier and partner management in Germany","Negotiation of quotes and international business relationships","Coordination of import and procurement projects","Development of strategic partnerships"]},
+    {date:"05/2025 — 03/2026", role:'Tutor, "Introduction to Mechanical Engineering"', org:"IMS, TU Berlin · Berlin, Germany", items:["Instruction of mechanical engineering students","Topics: mechanics, manufacturing processes, standards, design, metrology and sensors","Preparation and delivery of lab exercise sessions"]},
+    {date:"04/2024 — 05/2026", role:"Technical & Commercial Lab Manager", org:"PROMAG · Itajaí, Brazil", items:["Operational management of a dental lab","Purchasing, sales and customer communication","Production planning and organization","Personnel responsibility"]},
+    {date:"10/2022 — 09/2024", role:"Cost & Manufacturing (FT23) · Suspension & Frame (FT24)", org:"FaSTTUBe — TU Berlin Formula Student · Berlin, Germany", items:["FT23: cost planning, make-or-buy decisions, business plan, material analysis and manufacturing, sponsorship acquisition and organisation team"]},
+    {date:"03/2023", role:"Internship — Machining & Metalworking", org:"Usimetal Metalúrgica · Itajaí, Brazil", items:["Introduction to fundamental manufacturing processes: milling, bending and welding, plus CNC machining and technical design","Hands-on exposure to industrial production workflows"]}
+  ],
+  projects: [
+    {num:"Sheet 01 — FT24 Suspension & Frame", title:"Wheel Carrier (Radträger)", org:"FaSTTUBe — TU Berlin Formula Student", desc:"Designed and validated a topology-optimized wheel carrier for the FT24 suspension system. Simulation-driven design in Ansys and Hypermesh reduced unsprung mass while maintaining the required safety margins under racing loads; modeled in Siemens NX / Solid Edge and produced by CNC machining.", tags:["Ansys","Hypermesh","Siemens NX","CNC"], link:"projeto-radtrager.html", linkLabel:"View interactive 3D model →"},
+    {num:"Sheet 02 — FT23 Cost & Manufacturing", title:"Cost & Manufacturing Planning", org:"FaSTTUBe — TU Berlin Formula Student", desc:"Led cost planning and make-or-buy analysis for the FT23 car, including material sourcing, manufacturing feasibility and a business plan supporting the season's sponsorship strategy.", tags:["Cost Planning","Business Plan","Manufacturing"]},
+    {num:"Sheet 03 — Konstruktionslehre III", title:"Planetary Gearbox — Excavator Swing Drive", org:"TU Berlin, AG Konstruktion · with Arda Cemiloglu & Felix Anton Hexel", desc:"Full machine-element design of a two-stage planetary gearbox for a hydraulic excavator's slew drive: gearing, shafts, bearings, bolted joints, splines and a wet multi-plate brake, verified against DIN 743, DIN 3990 and VDI 2230 in KISSsoft/KISSsys.", tags:["Solid Edge","KISSsoft","DIN 743","VDI 2230"], link:"projeto-getriebe.html", linkLabel:"View interactive 3D model →"}
+  ],
+  education: [
+    {date:"2026 — Present", name:"M.Sc. Medical Technology", loc:"TU Munich, Germany"},
+    {date:"2022 — 2026", name:"B.Sc. Mechanical Engineering", loc:"TU Berlin, Germany"},
+    {date:"2021", name:"Studienkolleg (foundation programme)", loc:"TU Berlin, Germany"}
+  ],
+  software: ["Siemens NX","Siemens Solid Edge","Ansys","Hypermesh","Fortran","LaTeX","Microsoft Office"],
+  languages: [["Portuguese","Native"],["English","Fluent (C1)"],["German","Fluent (C1)"],["Italian","Basic (A2)"],["Spanish","Basic (B1)"]],
+  footerNote: "DRAWN — JOÃO M. D. GUIMARÃES · SHEET 1 OF 1"
+},
+de: {
+  role: "Maschinenbauingenieur — CAD · FEM · Fertigung",
+  location: "Standort",
+  phone: "Telefon",
+  about: "Maschinenbau-Absolvent (TU Berlin) mit praktischer Erfahrung in CAD, FEM-Simulation und technischer Projektarbeit durch Formula Student und Labormanagement. Mit echtem Interesse an der Schnittstelle von Ingenieurwesen und Wirtschaft verbinde ich analytische Präzision mit praktischer Erfahrung, um technische und kaufmännische Lösungen zu entwickeln. Aktuell im Masterstudium Medizintechnik an der TU München, mit dem Ziel, meine ingenieurtechnische Basis auf interdisziplinäre, technologiegetriebene Aufgaben anzuwenden.",
+  sections: {about:"Über mich", experience:"Berufserfahrung", projects:"Ausgewählte Projekte", education:"Ausbildung", skills:"Kenntnisse & Sprachen", software:"Software & Werkzeuge", languages:"Sprachen"},
+  experience: [
+    {date:"03/2026 — Heute", role:"Internationaler Business Development & Import Koordinator", org:"Recicla Ambiental · Brasilien & Deutschland", items:["Lieferanten- und Partnermanagement in Deutschland","Verhandlung von Angeboten und internationalen Geschäftsbeziehungen","Koordination von Import- und Beschaffungsprojekten","Entwicklung strategischer Partnerschaften"]},
+    {date:"05/2025 — 03/2026", role:'Tutor, "Einführung in das Maschinenwesen"', org:"IMS, TU Berlin · Berlin, Deutschland", items:["Schulung von Maschinenbau-Studierenden","Themenbereiche: Mechanik, Fertigungsverfahren, Normen, Konstruktion, Messtechnik und Sensoren","Vorbereitung und Durchführung von Übungseinheiten im Labor"]},
+    {date:"04/2024 — 05/2026", role:"Technischer und kaufmännischer Laborleiter", org:"PROMAG · Itajaí, Brasilien", items:["Operative Leitung des Dentallabors","Einkauf, Verkauf, Kundenkommunikation","Produktionsplanung und Organisation","Personalverantwortung"]},
+    {date:"10/2022 — 09/2024", role:"Cost & Manufacturing (FT23) · Suspension & Frame (FT24)", org:"FaSTTUBe — TU Berlin Formula Student · Berlin, Deutschland", items:["FT23: Kostenplanung, Make-or-Buy-Entscheidungen, Business Plan, Materialanalyse und Fertigung, Sponsoring-Akquise und Teil des Organisationsteams"]},
+    {date:"03/2023", role:"Praktikum — Zerspanungs- und Metallverarbeitung", org:"Usimetal Metalúrgica · Itajaí, Brasilien", items:["Einführung in grundlegende Fertigungsverfahren wie Fräsen, Biegen und Schweißen sowie CNC-Bearbeitung und technische Konstruktion","Praktische Anwendung von Fertigungsprozessen und industriellen Produktionsabläufen"]}
+  ],
+  projects: [
+    {num:"Blatt 01 — FT24 Suspension & Frame", title:"Radträger", org:"FaSTTUBe — TU Berlin Formula Student", desc:"Entwicklung und Validierung eines topologieoptimierten Radträgers für das FT24-Fahrwerk. Simulationsgetriebenes Design in Ansys und Hypermesh reduzierte die ungefederte Masse bei gleichzeitiger Einhaltung der erforderlichen Sicherheitsfaktoren unter Rennlasten; Konstruktion in Siemens NX / Solid Edge, Fertigung per CNC.", tags:["Ansys","Hypermesh","Siemens NX","CNC"], link:"projeto-radtrager.html", linkLabel:"Interaktives 3D-Modell ansehen →"},
+    {num:"Blatt 02 — FT23 Cost & Manufacturing", title:"Kosten- und Fertigungsplanung", org:"FaSTTUBe — TU Berlin Formula Student", desc:"Verantwortlich für Kostenplanung und Make-or-Buy-Analyse des FT23-Fahrzeugs, inklusive Materialbeschaffung, Fertigungsmachbarkeit und Business Plan zur Unterstützung der Sponsoring-Strategie der Saison.", tags:["Kostenplanung","Business Plan","Fertigung"]},
+    {num:"Blatt 03 — Konstruktionslehre III", title:"Planetengetriebe — Baggerdrehwerk", org:"TU Berlin, AG Konstruktion · mit Arda Cemiloglu & Felix Anton Hexel", desc:"Vollständige Maschinenelemente-Auslegung eines zweistufigen Planetengetriebes für das Drehwerk eines Hydraulikbaggers: Verzahnung, Wellen, Lager, Verschraubungen, Passverzahnungen und eine nasslaufende Lamellenbremse, abgesichert nach DIN 743, DIN 3990 und VDI 2230 in KISSsoft/KISSsys.", tags:["Solid Edge","KISSsoft","DIN 743","VDI 2230"], link:"projeto-getriebe.html", linkLabel:"Interaktives 3D-Modell ansehen →"}
+  ],
+  education: [
+    {date:"2026 — Heute", name:"M.Sc. Medizintechnik", loc:"TU München, Deutschland"},
+    {date:"2022 — 2026", name:"B.Sc. Maschinenbau", loc:"TU Berlin, Deutschland"},
+    {date:"2021", name:"Studienkolleg", loc:"TU Berlin, Deutschland"}
+  ],
+  software: ["Siemens NX","Siemens Solid Edge","Ansys","Hypermesh","Fortran","LaTeX","Microsoft Office"],
+  languages: [["Portugiesisch","Muttersprache"],["Englisch","Fließend (C1)"],["Deutsch","Fließend (C1)"],["Italienisch","Grundkenntnisse (A2)"],["Spanisch","Grundkenntnisse (B1)"]],
+  footerNote: "GEZEICHNET — JOÃO M. D. GUIMARÃES · BLATT 1 VON 1"
+},
+pt: {
+  role: "Engenheiro Mecânico — CAD · FEM · Fabricação",
+  location: "Localização",
+  phone: "Telefone",
+  about: "Formado em Engenharia Mecânica (TU Berlin) com experiência prática em CAD, simulação FEM e trabalho técnico de projetos por meio da Formula Student e gestão de laboratório. Com genuíno interesse na interseção entre engenharia e negócios, combino rigor analítico com experiência prática para desenvolver soluções técnicas e comerciais. Atualmente cursando o Mestrado em Tecnologia Médica na TU Munique, buscando aplicar minha base de engenharia a desafios interdisciplinares orientados por tecnologia.",
+  sections: {about:"Sobre", experience:"Experiência", projects:"Projetos em Destaque", education:"Formação", skills:"Habilidades & Idiomas", software:"Software & Ferramentas", languages:"Idiomas"},
+  experience: [
+    {date:"03/2026 — Atual", role:"Coordenador Internacional de Business Development & Importação", org:"Recicla Ambiental · Brasil & Alemanha", items:["Gestão de fornecedores e parceiros na Alemanha","Negociação de propostas e relações comerciais internacionais","Coordenação de projetos de importação e suprimentos","Desenvolvimento de parcerias estratégicas"]},
+    {date:"05/2025 — 03/2026", role:'Tutor, "Introdução à Engenharia Mecânica"', org:"IMS, TU Berlin · Berlim, Alemanha", items:["Instrução de estudantes de engenharia mecânica","Áreas: mecânica, processos de fabricação, normas, projeto, metrologia e sensores","Preparação e condução de aulas práticas em laboratório"]},
+    {date:"04/2024 — 05/2026", role:"Gerente Técnico e Comercial de Laboratório", org:"PROMAG · Itajaí, Brasil", items:["Gestão operacional de laboratório odontológico","Compras, vendas e comunicação com clientes","Planejamento e organização da produção","Responsabilidade por equipe"]},
+    {date:"10/2022 — 09/2024", role:"Cost & Manufacturing (FT23) · Suspension & Frame (FT24)", org:"FaSTTUBe — Formula Student da TU Berlin · Berlim, Alemanha", items:["FT23: planejamento de custos, decisões make-or-buy, plano de negócios, análise de materiais e fabricação, captação de patrocínio e equipe de organização"]},
+    {date:"03/2023", role:"Estágio — Usinagem e Metalurgia", org:"Usimetal Metalúrgica · Itajaí, Brasil", items:["Introdução a processos de fabricação como fresagem, dobra e solda, além de usinagem CNC e projeto técnico","Vivência prática em fluxos de produção industrial"]}
+  ],
+  projects: [
+    {num:"Folha 01 — FT24 Suspension & Frame", title:"Radträger (Manga de Eixo)", org:"FaSTTUBe — Formula Student da TU Berlin", desc:"Projeto e validação de uma manga de eixo (wheel carrier) com otimização topológica para o sistema de suspensão do FT24. O desenvolvimento orientado por simulação em Ansys e Hypermesh reduziu a massa não suspensa mantendo os fatores de segurança exigidos sob cargas de competição; modelagem em Siemens NX / Solid Edge e fabricação por usinagem CNC.", tags:["Ansys","Hypermesh","Siemens NX","CNC"], link:"projeto-radtrager.html", linkLabel:"Ver modelo 3D interativo →"},
+    {num:"Folha 02 — FT23 Cost & Manufacturing", title:"Planejamento de Custos e Fabricação", org:"FaSTTUBe — Formula Student da TU Berlin", desc:"Responsável pelo planejamento de custos e análise make-or-buy do carro FT23, incluindo sourcing de materiais, viabilidade de fabricação e plano de negócios que sustentou a estratégia de patrocínio da temporada.", tags:["Planejamento de Custos","Plano de Negócios","Fabricação"]},
+    {num:"Folha 03 — Konstruktionslehre III", title:"Redutor Planetário — Giro de Escavadeira", org:"TU Berlin, AG Konstruktion · com Arda Cemiloglu e Felix Anton Hexel", desc:"Projeto completo de elementos de máquina de um redutor planetário de dois estágios para o giro (drehwerk) de uma escavadeira hidráulica: engrenagens, eixos, rolamentos, parafusos, chavetas estriadas e um freio multidisco a óleo, verificado segundo DIN 743, DIN 3990 e VDI 2230 no KISSsoft/KISSsys.", tags:["Solid Edge","KISSsoft","DIN 743","VDI 2230"], link:"projeto-getriebe.html", linkLabel:"Ver modelo 3D interativo →"}
+  ],
+  education: [
+    {date:"2026 — Atual", name:"Mestrado em Tecnologia Médica", loc:"TU Munique, Alemanha"},
+    {date:"2022 — 2026", name:"Bacharelado em Engenharia Mecânica", loc:"TU Berlin, Alemanha"},
+    {date:"2021", name:"Studienkolleg (curso preparatório)", loc:"TU Berlin, Alemanha"}
+  ],
+  software: ["Siemens NX","Siemens Solid Edge","Ansys","Hypermesh","Fortran","LaTeX","Microsoft Office"],
+  languages: [["Português","Nativo"],["Inglês","Fluente (C1)"],["Alemão","Fluente (C1)"],["Italiano","Básico (A2)"],["Espanhol","Básico (B1)"]],
+  footerNote: "DESENHADO — JOÃO M. D. GUIMARÃES · FOLHA 1 DE 1"
+}
+};
+
+function render(lang){
+  const d = DATA[lang];
+  document.getElementById('tb-role').textContent = d.role;
+  document.getElementById('k-location').textContent = d.location;
+  document.getElementById('k-phone').textContent = d.phone;
+  document.getElementById('about-text').textContent = d.about;
+
+  document.getElementById('t-about').textContent = d.sections.about;
+  document.getElementById('t-experience').textContent = d.sections.experience;
+  document.getElementById('t-projects').textContent = d.sections.projects;
+  document.getElementById('t-education').textContent = d.sections.education;
+  document.getElementById('t-skills').textContent = d.sections.skills;
+  document.getElementById('t-software').textContent = d.sections.software;
+  document.getElementById('t-languages').textContent = d.sections.languages;
+
+  const expEl = document.getElementById('experience-list');
+  expEl.innerHTML = d.experience.map(e => `
+    <div class="t-item">
+      <div class="t-date">${e.date}</div>
+      <div class="t-role">${e.role}</div>
+      <div class="t-org">${e.org}</div>
+      <ul class="t-list">${e.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+
+  const projEl = document.getElementById('projects-list');
+  projEl.innerHTML = d.projects.map(p => `
+    <div class="sheet">
+      <span class="sheet-num">${p.num}</span>
+      <p class="sheet-title">${p.title}</p>
+      <p class="sheet-org">${p.org}</p>
+      <p class="sheet-desc">${p.desc}</p>
+      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      ${p.link ? `<a class="sheet-link" href="${p.link}">${p.linkLabel}</a>` : ''}
+    </div>
+  `).join('');
+
+  const eduEl = document.getElementById('education-list');
+  eduEl.innerHTML = d.education.map(e => `
+    <div class="edu-item">
+      <div class="edu-date">${e.date}</div>
+      <div>
+        <div class="edu-name">${e.name}</div>
+        <div class="edu-loc">${e.loc}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const softEl = document.getElementById('software-list');
+  softEl.innerHTML = `<div class="soft-list">${d.software.map(s => `<span class="soft-tag">${s}</span>`).join('')}</div>`;
+
+  const langEl = document.getElementById('languages-list');
+  langEl.innerHTML = d.languages.map(l => `
+    <div class="skill-row"><span>${l[0]}</span><span class="skill-lvl">${l[1]}</span></div>
+  `).join('');
+
+  document.getElementById('footer-note').textContent = d.footerNote;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => render(btn.dataset.lang));
+});
+
+render('en');
+</script>
+</body>
+</html>

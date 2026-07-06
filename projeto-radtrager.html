@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wheel Carrier (Radträger) — FaSTTUBe FT24 | João Guimarães</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f3ee; --ink:#1b1e22; --steel:#2e4053; --blueprint:#3e6b8a;
+    --line:#c9c4b8; --muted:#6b7280; --white:#fff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter',sans-serif; line-height:1.55;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:32px 32px; background-position:-1px -1px; background-attachment:fixed;
+  }
+  a{color:var(--blueprint);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--blueprint); outline-offset:3px;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  .backlink{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.05em;
+    text-transform:uppercase; text-decoration:none; color:var(--steel);
+    margin:28px 0 0;
+  }
+  .backlink:hover{color:var(--blueprint);}
+
+  header.hero{max-width:960px; margin:18px auto 0; padding:0 24px;}
+  .tb-outer{border:1.5px solid var(--ink); background:var(--white); position:relative;}
+  .tb-crop{position:absolute; width:14px; height:14px; border:1.5px solid var(--ink);}
+  .tb-crop.tl{top:-1px; left:-1px; border-right:none; border-bottom:none;}
+  .tb-crop.tr{top:-1px; right:-1px; border-left:none; border-bottom:none;}
+  .tb-crop.bl{bottom:-1px; left:-1px; border-right:none; border-top:none;}
+  .tb-crop.br{bottom:-1px; right:-1px; border-left:none; border-top:none;}
+  .tb-main{padding:30px 32px 22px; border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--blueprint); font-weight:500; margin:0 0 10px;}
+  .tb-title{font-family:'Spectral',serif; font-weight:600; font-size:clamp(26px,4.5vw,40px); line-height:1.1; margin:0 0 10px;}
+  .tb-sub{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--steel);}
+  .tb-fields{display:grid; grid-template-columns:repeat(4,1fr);}
+  .tb-field{padding:12px 18px; border-right:1px solid var(--line); border-top:1px solid var(--line);}
+  .tb-field:last-child{border-right:none;}
+  .tb-field .k{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:4px;}
+  .tb-field .v{font-size:13px;}
+  @media (max-width:640px){.tb-fields{grid-template-columns:repeat(2,1fr);} .tb-field:nth-child(2n){border-right:none;}}
+
+  .viewer-wrap{max-width:960px; margin:32px auto 0; padding:0 24px;}
+  .viewer-frame{
+    border:1px solid var(--ink); background:#ecebe4; position:relative;
+    aspect-ratio:16/10; overflow:hidden;
+  }
+  #viewer-canvas{width:100%; height:100%; display:block; cursor:grab;}
+  #viewer-canvas:active{cursor:grabbing;}
+  .viewer-hint{
+    position:absolute; bottom:12px; left:12px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted);
+    background:rgba(245,243,238,.85); padding:5px 10px; border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .viewer-badge{
+    position:absolute; top:12px; right:12px;
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    background:rgba(245,243,238,.9); border:1px solid var(--line); padding:5px 10px; color:var(--blueprint);
+  }
+  .loader{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; background:#ecebe4; transition:opacity .4s ease;
+  }
+  .loader .bar{width:220px; height:3px; background:var(--line); position:relative; overflow:hidden;}
+  .loader .bar > span{position:absolute; left:0; top:0; height:100%; width:0%; background:var(--blueprint); transition:width .2s ease;}
+  .loader .txt{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase;}
+  .loader.hide{opacity:0; pointer-events:none;}
+
+  section{max-width:960px; margin:0 auto; padding:44px 24px;}
+  section + section{border-top:1px solid var(--line);}
+  h2.section-title{font-family:'Spectral',serif; font-weight:600; font-size:22px; margin:0 0 20px; display:flex; align-items:baseline; gap:12px;}
+  h2.section-title .num{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--blueprint); font-weight:500;}
+  .prose{font-size:15.5px; max-width:72ch; color:#2a2d31;}
+  .prose + .prose{margin-top:12px;}
+
+  .specs-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line);}
+  .spec{padding:12px 16px; border-bottom:1px solid var(--line); border-right:1px solid var(--line);}
+  .spec:nth-child(2n){border-right:none;}
+  .spec .k{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:3px;}
+  .spec .v{font-size:14.5px; font-weight:500;}
+  @media (max-width:600px){.specs-grid{grid-template-columns:1fr;} .spec:nth-child(2n){border-right:1px solid var(--line);}}
+
+  .team-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
+  .team-tag{font-size:13px; border:1px solid var(--line); padding:6px 12px; border-radius:2px; background:var(--white);}
+  .team-tag.me{border-color:var(--blueprint); color:var(--blueprint); font-weight:500;}
+
+  .role-list{margin:0; padding-left:18px; font-size:14.5px; color:#2a2d31;}
+  .role-list li{margin-bottom:6px;}
+
+  footer{max-width:960px; margin:0 auto; padding:30px 24px 60px; text-align:center;}
+  footer .fmono{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="backlink" href="joao-guimaraes-cv.html">&larr; back to CV</a>
+</div>
+
+<header class="hero">
+  <div class="tb-outer">
+    <span class="tb-crop tl"></span><span class="tb-crop tr"></span>
+    <span class="tb-crop bl"></span><span class="tb-crop br"></span>
+    <div class="tb-main">
+      <p class="eyebrow">Sheet 01 — FaSTTUBe, TU Berlin Formula Student</p>
+      <p class="tb-title">Wheel Carrier (Radträger) — FT24 Suspension & Frame</p>
+      <p class="tb-sub">Topology-optimized upright · Suspension & Frame subteam</p>
+    </div>
+    <div class="tb-fields">
+      <div class="tb-field"><span class="k">Team</span><span class="v">FaSTTUBe — Formula Student</span></div>
+      <div class="tb-field"><span class="k">Institution</span><span class="v">TU Berlin</span></div>
+      <div class="tb-field"><span class="k">Subteam</span><span class="v">Suspension & Frame, FT24</span></div>
+      <div class="tb-field"><span class="k">Season</span><span class="v">2022 – 2024</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="viewer-wrap">
+  <div class="viewer-frame">
+    <canvas id="viewer-canvas"></canvas>
+    <div class="viewer-badge">Drag to orbit · scroll to zoom</div>
+    <div class="viewer-hint" id="part-hint">Single-part CAD model</div>
+    <div class="loader" id="loader">
+      <div class="bar"><span id="loader-bar"></span></div>
+      <div class="txt" id="loader-txt">Loading 3D model…</div>
+    </div>
+  </div>
+</div>
+
+<section id="overview">
+  <h2 class="section-title"><span class="num">01</span>Overview</h2>
+  <p class="prose">The wheel carrier (Radträger, also called an upright) connects the wheel hub, brake caliper and all four suspension links to the chassis. It has to survive the highest loads on the car — braking, cornering and bump loads all pass through it — while staying as light as possible, since it's unsprung mass: every gram removed here improves how well the tire follows the track surface.</p>
+  <p class="prose">The FT24 upright was developed for the Suspension & Frame subteam using a simulation-driven workflow: load cases were extracted from the car's suspension kinematics and lap simulation, then used to drive a topology-optimized shape in Ansys and Hypermesh before the final geometry was modeled as a machinable, manufacturable part in Siemens NX and Solid Edge.</p>
+</section>
+
+<section id="model">
+  <h2 class="section-title"><span class="num">02</span>Design approach</h2>
+  <div class="specs-grid">
+    <div class="spec"><span class="k">Function</span><span class="v">Hub, caliper & 4 suspension links mount</span></div>
+    <div class="spec"><span class="k">Design driver</span><span class="v">Minimize unsprung mass</span></div>
+    <div class="spec"><span class="k">Method</span><span class="v">Topology optimization → FEM validation</span></div>
+    <div class="spec"><span class="k">FEM tools</span><span class="v">Ansys, Hypermesh</span></div>
+    <div class="spec"><span class="k">CAD</span><span class="v">Siemens NX / Solid Edge</span></div>
+    <div class="spec"><span class="k">Manufacturing</span><span class="v">CNC machining</span></div>
+  </div>
+</section>
+
+<section id="role">
+  <h2 class="section-title"><span class="num">03</span>My contribution</h2>
+  <p class="prose">Part of the FaSTTUBe Suspension & Frame subteam (FT24 season). My focus areas:</p>
+  <ul class="role-list">
+    <li>Set up and ran the FEM validation loop in Ansys and Hypermesh against the suspension load cases</li>
+    <li>Refined the topology-optimized shape into a manufacturable geometry, balancing mass reduction against the required safety margins under racing loads</li>
+    <li>Modeled the final part in Siemens NX / Solid Edge and prepared it for CNC machining</li>
+  </ul>
+</section>
+
+<footer>
+  <p class="fmono">MODEL — SOLID EDGE PART, TESSELLATED FOR WEB VIEWING · SHEET 1</p>
+</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const canvas = document.getElementById('viewer-canvas');
+const loader = document.getElementById('loader');
+const loaderBar = document.getElementById('loader-bar');
+const loaderTxt = document.getElementById('loader-txt');
+
+const frame = canvas.parentElement;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xecebe4);
+
+const camera = new THREE.PerspectiveCamera(45, frame.clientWidth / frame.clientHeight, 0.1, 10000);
+camera.position.set(300, 220, 300);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(frame.clientWidth, frame.clientHeight);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 10;
+controls.maxDistance = 5000;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+const key = new THREE.DirectionalLight(0xffffff, 0.9);
+key.position.set(200, 300, 250);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.4);
+fill.position.set(-250, 150, -200);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xdfe8ee, 0.5);
+rim.position.set(0, -200, -300);
+scene.add(rim);
+
+function frameObject(object) {
+  const box = new THREE.Box3().setFromObject(object);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z);
+  const fitDist = maxDim / (2 * Math.tan((Math.PI * camera.fov) / 360)) * 1.5;
+  const dir = new THREE.Vector3(1, 0.7, 1).normalize();
+  camera.position.copy(center.clone().add(dir.multiplyScalar(fitDist)));
+  camera.near = maxDim / 500;
+  camera.far = maxDim * 50;
+  camera.updateProjectionMatrix();
+  controls.target.copy(center);
+  controls.minDistance = maxDim / 100;
+  controls.maxDistance = maxDim * 10;
+  controls.update();
+}
+
+const steelMat = new THREE.MeshStandardMaterial({ color: 0x8d94a0, metalness: 0.55, roughness: 0.45 });
+
+const gltfLoader = new GLTFLoader();
+gltfLoader.load(
+  'upright.glb',
+  (gltf) => {
+    const model = gltf.scene;
+    model.traverse((c) => {
+      if (c.isMesh && !c.material) c.material = steelMat;
+    });
+    scene.add(model);
+    frameObject(model);
+    loader.classList.add('hide');
+  },
+  (xhr) => {
+    if (xhr.total) {
+      const pct = Math.round((xhr.loaded / xhr.total) * 100);
+      loaderBar.style.width = pct + '%';
+      loaderTxt.textContent = 'Loading 3D model… ' + pct + '%';
+    }
+  },
+  (err) => {
+    loaderTxt.textContent = 'Could not load the 3D model.';
+    console.error(err);
+  }
+);
+
+function onResize() {
+  const w = frame.clientWidth, h = frame.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', onResize);
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
